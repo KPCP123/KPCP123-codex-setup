@@ -1,0 +1,3 @@
+interface:
+  display_name: "Project Architect"
+  short_description: "Design project structure, module boundaries, and data flow"

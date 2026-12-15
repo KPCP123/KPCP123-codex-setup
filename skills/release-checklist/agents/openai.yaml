@@ -1,0 +1,3 @@
+interface:
+  display_name: "Release Checklist"
+  short_description: "Check release readiness, blockers, and missing evidence"
