@@ -4,10 +4,10 @@ I use [AGENTS.md](AGENTS.md) to tell Codex how I work across projects. It asks C
 
 ## Install
 
-With [Node.js 22 or newer](https://nodejs.org/) and [Git](https://git-scm.com/) installed, run this in your terminal.
+With [Node.js 22 or newer](https://nodejs.org/) installed, run this in your terminal.
 
 ```sh
-npx --yes github:KPCP123/codex-setup
+npx --yes https://github.com/KPCP123/codex-setup/archive/HEAD.tar.gz
 ```
 
 **Existing files stay in place.** The [installer](install.mjs) prints each path it adds or skips. Append `--dry-run` to preview the changes. If you already downloaded the repository, run `node install.mjs` from its root folder. No `npm install` step is needed.
