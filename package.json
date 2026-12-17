@@ -1,6 +1,6 @@
 {
   "name": "@kpcp123/codex-setup",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Install my Codex instructions and five personal skills without overwriting existing files.",
   "bin": {

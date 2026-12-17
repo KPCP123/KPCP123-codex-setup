@@ -1,5 +1,7 @@
 # My Codex setup
 
+[![Current version](https://img.shields.io/github/package-json/v/KPCP123/codex-setup?label=version&color=blue)](package.json)
+
 I use [AGENTS.md](AGENTS.md) to tell Codex how I work across projects. It asks Codex to pick the smallest set of relevant skills, keep changes focused, and show what it verified. This repository backs up those instructions and the five skills I use for planning, building, and shipping software.
 
 ## Install
@@ -31,7 +33,33 @@ Start a new Codex session and try this prompt.
 - [Global instructions](https://developers.openai.com/codex/guides/agents-md/) go in `~/.codex/AGENTS.md`, or in `CODEX_HOME` if set. If you already have that file, copy over the sections you like manually. A nonempty `AGENTS.override.md` takes precedence.
 - [Personal skills](https://developers.openai.com/codex/skills/) go in `~/.agents/skills/`. The installer skips a skill if its folder already exists there or under your Codex home's `skills/` directory.
 
-Running the command again adds only missing items. To update an existing file, compare it with the repository and merge your changes. To undo an install, remove only the paths marked `Installed` after saving any edits. Restart Codex afterward.
+Running the command again adds only missing items. To update an existing file, compare it with the repository and merge your changes.
+
+## Uninstall
+
+Preview the paths first. Remove `--dry-run` to apply the same checks and delete the matching files.
+
+```sh
+npx --yes https://github.com/KPCP123/codex-setup/archive/HEAD.tar.gz --uninstall --dry-run
+```
+
+```sh
+npx --yes https://github.com/KPCP123/codex-setup/archive/HEAD.tar.gz --uninstall
+```
+
+`--delete` is an alias for `--uninstall`. From a downloaded copy, use `node install.mjs --uninstall`. Use the same account and `CODEX_HOME` as the install, then start a new Codex session.
+
+Starting with version 1.1.0, the installer records the names and hashes of items it creates in `.codex-setup.json` inside your Codex home. Uninstall removes only recorded, unchanged items. It keeps edited instructions and skips the entire skill if a file is changed, missing, linked or added. Other skills and `config.toml` stay in place. The receipt disappears when no tracked items remain.
+
+### Installed before version 1.1.0?
+
+Older installs have no receipt. Preview them with this command.
+
+```sh
+npx --yes https://github.com/KPCP123/codex-setup/archive/HEAD.tar.gz --uninstall --legacy --dry-run
+```
+
+**Check every path marked `Would remove` before dropping `--dry-run`.** The `--legacy` option also selects untracked copies of `AGENTS.md` and the five skills that exactly match this package, including identical copies you installed yourself. It never targets skills under `~/.codex/skills/`.
 
 ## Optional tools
 
